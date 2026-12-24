@@ -19,7 +19,7 @@ them:
 pip install "git+https://github.com/nickharris808/formal-proof-mcp@v0.1.0"
 ```
 
-`pip install formal-proof-mcp` is the intended command once the name is published. **It 404s today**, which is why it is not the first step above. The tag is pinned rather than `@main` so a reader installs the exact code this README documents.
+**Do not run `pip install formal-proof-mcp`:** this project has not published that name on PyPI. Use the GitHub line above. The tag is pinned rather than `@main` so a reader installs the exact code this README documents.
 
 ## Why this exists
 
@@ -67,21 +67,22 @@ anything must never pass quietly — that is how an entire corpus goes unaudited
 
 ## Install
 
-> **Not yet on PyPI.** `pip install formal-proof-mcp` is the intended install once published;
-> until then install from the repository — it works exactly the same:
+> **Not yet on PyPI.** Do not run `pip install formal-proof-mcp`:
+> this project has not published that name. Instead, install from the repository — it works exactly the same:
 >
 > ```
 > pip install git+https://github.com/nickharris808/formal-proof-mcp@main
 > ```
 
 ```bash
-pip install formal-proof-mcp                 # zero dependencies
+pip install "formal-proof-mcp @ git+https://github.com/nickharris808/formal-proof-mcp@main"                 # zero dependencies
 ```
 
-`cert_verify` and `residency_check` delegate to `signoff-cert` and `kvleak`. Neither is on PyPI, so
-neither can be an extra: pip **ignores an undeclared extra with a warning and exits 0**, which
-would leave you believing those two tools were enabled when they are not. Install them explicitly
-instead, and only if you want them:
+`cert_verify` and `residency_check` delegate to `signoff-cert` and `kvleak`. This project has
+published neither on PyPI, and **the `kvleak` that is on PyPI belongs to an unrelated project**, so
+do not run `pip install kvleak`. Neither can be an extra: pip **ignores an undeclared extra with a
+warning and exits 0**, which would leave you believing those two tools were enabled when they are
+not. Install them from GitHub instead, and only if you want them:
 
 ```bash
 pip install "signoff-cert @ git+https://github.com/nickharris808/signoff-cert@v1.0.1"
@@ -133,15 +134,15 @@ produce it. There is a test that blocks the import and asserts the status.
 | `gate_count` | exactly how many states does removing this check admit? | `gatecount` |
 | `evidence_audit` | run every applicable verifier over a tree, aggregate to one verdict | `evidence` |
 
-> **Not yet on PyPI.** `pip install formal-proof-mcp` is the intended install once published;
-> until then install from the repository — it works exactly the same:
+> **Not yet on PyPI.** Do not run `pip install formal-proof-mcp`:
+> this project has not published that name. Instead, install from the repository — it works exactly the same:
 >
 > ```
 > pip install git+https://github.com/nickharris808/formal-proof-mcp@main
 > ```
 
 ```bash
-pip install "formal-proof-mcp[portfolio]"     # the server plus evidence-runner
+pip install "formal-proof-mcp[portfolio] @ git+https://github.com/nickharris808/formal-proof-mcp@main"     # the server plus evidence-runner
 ```
 
 `evidence-runner` is the one of these four that is on PyPI, so it is the only one an extra can
